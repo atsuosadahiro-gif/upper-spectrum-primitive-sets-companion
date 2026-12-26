@@ -1,22 +1,24 @@
 # The upper spectrum of primitive sets with additive relations and no doublings
 
-Atsuo Sadahiro · [ORCID](https://orcid.org/0009-0007-0245-0426) · Verification package v1.0.0 · 24 December 2026
+Atsuo Sadahiro · [ORCID](https://orcid.org/0009-0007-0245-0426) · UNIT P4 · Verification package v2.0.0 · 27 December 2026
 
-[Hexagon preprint 2612.07059v1](https://hexagonmath.org/2612.07059v1). The source matches the submitted main.tex. The PDF is the local build. The verification files are distributed separately from the preprint.
+[Hexagon 2612.07059v2](https://hexagonmath.org/2612.07059v2) · [Previous release](https://github.com/atsuosadahiro-gif/upper-spectrum-primitive-sets-companion/releases/tag/v1.0.0)
 
-## Reproduce the checks
+Replaced the connectivity estimate with a deletion preserving both largest labels. Clarified the corrected dependencies and the threshold in Lemma 2 of the companion paper. Added an exact Hausdorff distance formula for the normalized upper spectrum. The classification is unchanged.
 
-Run `sha256sum -c SHA256SUMS` in the extracted ZIP directory before starting.
+The three revised papers are available at [P2 v2](https://hexagonmath.org/2612.06973v2) · [P3 v2](https://hexagonmath.org/2612.07011v2) · [P4 v2](https://hexagonmath.org/2612.07059v2). The submitted main.tex and ancillary script are unchanged, including references to earlier editions. The replay uses an identical copy of the ancillary script at `revision.py`.
 
-Compile main.tex twice with pdfLaTeX. The document uses Latin Modern, microtype, amsmath, amsthm, geometry, booktabs, fancyhdr, xcolor and hyperref.
+## Reproduction
 
-Run bash replay.sh with Python 3.10 or later, diff and standard shell utilities. Keep assertions enabled. The script compares the main checks and the appendix calculation with results.log and border.log. No network access or external packages are needed for these checks.
+Run from the unpacked directory on Linux with Bash, Python 3.10+ (standard library, assertions enabled), coreutils and diffutils.
 
+    sha256sum -c SHA256SUMS
+    bash replay.sh
 
-The original and lower threshold runs must reproduce the same reference output. The audit includes 198 signed matrices and 3,553 induction boundary cases. The appendix script checks four matrices in six arrangements each. The optional exploratory C++ search and historical working notes are excluded. See the [first maximum](https://hexagonmath.org/2612.06973v1) and [second maximum](https://hexagonmath.org/2612.07011v1) papers for prior results.
+The first command verifies the distributed files before rebuilding. To typeset main.tex separately, run pdflatex -halt-on-error main.tex twice with TeX Live. PDF metadata and fonts can vary.
 
-## Attribution
+The checks/ tree reruns the finite certificates at the two thresholds. The original and lower directory names refer to threshold choices. Both use the revised deletion estimate. The replay compares output to results.log and border.log, then regenerates revision/ in a temporary directory. Bounds.csv records strict inequalities. Distance.csv uses exact arithmetic in Q(sqrt(5)) for orders 6 through 150. Read each pair a,b as (a+b phi)/scale, where phi is the golden ratio and scale is F_(t+1). Forward is finite to limiting, reverse is limiting to finite, and distance takes the larger value. The finite computation includes one extra period and the limit point. The tail bound is in Appendix B.
 
-ChatGPT generated the arguments, text and verification programs under the author’s direction. These finite checks do not establish the general proof independently. See the disclosure in the manuscript.
+These computations test finite cases and do not certify the general proof.
 
-© 2026 Atsuo Sadahiro. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the author, link the license and indicate changes.
+ChatGPT assisted substantially with the manuscript and verification code. © 2026 Atsuo Sadahiro. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the author, link the license and indicate changes.
